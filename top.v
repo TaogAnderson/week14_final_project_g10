@@ -37,8 +37,8 @@ wire mode   = sw[0];        // 0 = stopwatch, 1= timer
 wire run    = sw[1];        // 0 = pause (circuit holds it state), 1 = run (counter increments/decrements)
 wire load   = sw[2];        // 1 = load value from load_value into timer counter, 0 = do nothing
 wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in timer)
-wire enable_stop = (~mode) & run;
-wire enable_timer = mode & run;
+wire enable_stop = (~mode) & run;      //Enable stop when mode = 0, run = 1
+wire enable_timer = mode & run;       //Enable timer when mode = 1, run = 1
 
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
@@ -69,6 +69,7 @@ assign led[8:3] = timerstate[5:0];
 /******** UNCOMMENT & UPDATE THIS SECTION ********/
 //wire "count" feeds in count value to seven segment display. This should be a 6-bit value
 //This will decide if seven segment display shows stopwatch count or timer count
+//When mode = 1, stopwatch state is passed to count (the seven segment). when mode = 0, timerstate is passed instead.
 wire [5:0] count = (mode) ? stopstate[5:0] : timerstate[5:0];
 
 //Seven Segment Display Interface - Don't modify
