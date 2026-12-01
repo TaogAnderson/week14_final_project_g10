@@ -28,11 +28,7 @@ initial begin
     $display("Stopwatch/Timer Frequency set to 1Hz");
 `endif
 end
-
-
 /********************************/
-
-
 
 /******** UPDATE THIS SECTION ********/
 /******* INITIALIZE STOPWATCH AND TIMER MODULE ***********/
@@ -75,7 +71,7 @@ assign led[8:3] = timerstate[5:0];
 //This will decide if seven segment display shows stopwatch count or timer count
 wire [5:0] count = (mode) ? stopstate[5:0] : timerstate[5:0];
 
-//Seven Segment Display Interface
+//Seven Segment Display Interface - Don't modify
 seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) , .anode(an), .segs(seg));
 
 endmodule
