@@ -50,7 +50,7 @@ stopwatch stop_inst(
     .state(stopstate)
 );
 
-assign led[15:10] = stopstate[5:0];
+assign led[8:3] = stopstate[5:0];
 
 //Timer Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
@@ -64,7 +64,7 @@ timer timer_inst(
     .state(timerstate)
 );
 
-assign led[8:3] = timerstate[5:0];
+assign led[15:10] = timerstate[5:0];
 
 /******** UNCOMMENT & UPDATE THIS SECTION ********/
 //wire "count" feeds in count value to seven segment display. This should be a 6-bit value
