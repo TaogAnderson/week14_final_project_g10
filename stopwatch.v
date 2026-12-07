@@ -19,7 +19,6 @@ module stopwatch(
 
     //cmp_reset = 1 when state == 59 (binary 111011) so that it will reset from 111011 to 000000 when reaching 59
     wire cmp_reset;
-
     assign cmp_reset = state[0] & state[1] & ~state[2] & state[3] & state[4] & state[5];
 
     //next_state is the sum of this state + 1 unless it is reset manually or by reaching 59 which makes cmp_reset true, resetting all dffs to 0
