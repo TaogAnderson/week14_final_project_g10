@@ -10,7 +10,7 @@ module stopwatch(
     wire [5:0] sum;
     wire c0, c1, c2, c3, c4;
 
-    full_adder fa0(.A(state[0]), .B(1'b1), .Cin(1'b0), .Y(sum[0]), .Cout(c0));
+    full_adder fa0(.A(state[0]), .B(en), .Cin(1'b0), .Y(sum[0]), .Cout(c0));
     full_adder fa1(.A(state[1]), .B(1'b0), .Cin(c0),   .Y(sum[1]), .Cout(c1));
     full_adder fa2(.A(state[2]), .B(1'b0), .Cin(c1),   .Y(sum[2]), .Cout(c2));
     full_adder fa3(.A(state[3]), .B(1'b0), .Cin(c2),   .Y(sum[3]), .Cout(c3));
