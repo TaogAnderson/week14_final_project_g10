@@ -75,8 +75,11 @@ assign led[15:10] = timerstate[5:0];
 //This will decide if seven segment display shows stopwatch count or timer count
 //When mode = 0, stopwatch state is passed to count (the seven segment). when mode = 1, timerstate is passed instead.
 wire [5:0] count = (mode ? timerstate[5:0] : stopstate[5:0]);
+/********************************/
 
+/******** DO NOT MODIFY ********/
 //Seven Segment Display Interface - Don't modify
 seven_segment_inf seven_segment_inf_inst (.clk(clk), .rst(btnC), .count(count) , .anode(an), .segs(seg));
+/*******************************/
 
 endmodule
