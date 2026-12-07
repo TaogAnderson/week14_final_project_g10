@@ -40,6 +40,10 @@ wire [5:0] load_value = sw[15:10];      //Set Timer Value (Value to load in time
 wire enable_stop = (~mode) & run;      //Enable stop when mode = 0, run = 1
 wire enable_timer = mode & run;       //Enable timer when mode = 1, run = 1
 
+//Hooks the btnC signal to btnC_1Hz as the frequency divider does not seem to modify btnC_1Hz
+//btnC_1Hz will be used as the reset signal for both timer and stopwatch
+assign btnC_1Hz = btnC;
+
 //Stopwatch Module Instance
 //Use "clk_1Hz" as clock signal to stopwatch and timer modules
 wire [5:0] stopstate;
