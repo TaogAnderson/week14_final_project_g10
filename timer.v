@@ -35,42 +35,42 @@ module timer(
     
     //Store data
     dff cnt0(
-        .clk(clk & en),
+        .clk(clk),
         .rst(rst),
         .D(D[0]),
         .Q(state[0])
     );
 
     dff cnt1(
-        .clk(clk & en),
+        .clk(clk),
         .rst(rst),
         .D(D[1]),
         .Q(state[1])
     );
 
     dff cnt2(
-        .clk(clk & en),
+        .clk(clk),
         .rst(rst),
         .D(D[2]),
         .Q(state[2])
     );
 
     dff cnt3(
-        .clk(clk & en),
+        .clk(clk),
         .rst(rst),
         .D(D[3]),
         .Q(state[3])
     );
 
     dff cnt4(
-        .clk(clk & en),
+        .clk(clk),
         .rst(rst),
         .D(D[4]),
         .Q(state[4])
     );
 
     dff cnt5(
-        .clk(clk & en),
+        .clk(clk),
         .rst(rst),
         .D(D[5]),
         .Q(state[5])
