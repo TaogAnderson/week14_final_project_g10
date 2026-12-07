@@ -8,15 +8,30 @@ module timer(
     output [5:0] state     //6-bits to represent the highest number 59
 );
     
-    //D values for countdown 
-    wire [5:0] D;
+    //Holds next values for countdown to be passed to 
+    wire [5:0] holder;
 
-    assign D[0] = (load) ? load_value[0]: ~state[0];
-    assign D[1] = (load) ? load_value[1]: state[1] ^ ~state[0];
-    assign D[2] = (load) ? load_value[2]: state[2] ^ (~state[0] & ~state[1]);
-    assign D[3] = (load) ? load_value[3]: state[3] ^ (~state[0] & ~state[1] & ~state[2]);
-    assign D[4] = (load) ? load_value[4]: state[4] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3]);
-    assign D[5] = (load) ? load_value[5]: state[5] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3] & ~state[4]);
+    assign holder[0] = ~state[0];
+    assign holder[1] = state[1] ^ ~state[0];
+    assign holder[2] = state[2] ^ (~state[0] & ~state[1]);
+    assign holder[3] = state[3] ^ (~state[0] & ~state[1] & ~state[2]);
+    assign holder[4] = state[4] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3]);
+    assign holder[5] = state[5] ^ (~state[0] & ~state[1] & ~state[2] & ~state[3] & ~state[4]);
+
+    //0 value to be continuously passed into next_state when the timer reaches 0, which goes into Dffs
+    wire reached_zero;
+
+    assign reached_zero = ~state[0] & ~state[1] & ~state[2] & ~state[3] & ~state[4] & ~state[5];
+
+    //Mux to pass the holder values which are state - 1 from holder if the state has yet to reach 0, or it's current state of 0 if it has
+    wire [5:0] next_state;
+    
+    wire next_state = (reached_zero) ? state : holder;
+
+    //Nested mux logic to decide whether to pass the load value, the next count value, the current count value, or zero, depending on en and load's current state
+    wire [5:0] D; //final wire to be passed into Dffs
+    assign D = (load) ? load_value : (en) ? next_state : state; //Could be a better way to put it as state is potentially held in next_state but must be there as state is the next state when the timer reaches 0 and en=1
+    
     
     //Store data
     dff cnt0(
