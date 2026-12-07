@@ -6,7 +6,7 @@ module stopwatch(
     output [5:0] state     //6-bits to represent the highest number 59
 );
 
-    //sum = state + 1, adds 1 to the current state every clock cycle
+    //sum = state + 1 if en = 1 to add 1 to the current state every clock cycle, and if en = 0 it will not update state and just pass it into sum
     wire [5:0] sum;
     wire c0, c1, c2, c3, c4;
 
@@ -17,57 +17,56 @@ module stopwatch(
     full_adder fa4(.A(state[4]), .B(1'b0), .Cin(c3),   .Y(sum[4]), .Cout(c4));
     full_adder fa5(.A(state[5]), .B(1'b0), .Cin(c4),   .Y(sum[5]), .Cout());
 
-    //cmp_reset = 1 when state == 59 (binary 111011) so that it will reset from 6'b111011 to 6'b000000 when reaching 59
+    //cmp_reset = 1 when state == 59 (binary 111011) so that it will reset from 111011 to 000000 when reaching 59
     wire cmp_reset;
 
     assign cmp_reset = state[0] & state[1] & ~state[2] & state[3] & state[4] & state[5];
 
-    //Next state is the sum of this state + 1 unless it is reset manually or by reaching 59 which makes cmp_reset true, resetting all dffs to 6'b0
-    wire [5:0] next_count;
-    
-    assign next_count = (en & cmp_reset) ? 6'b000000 : sum;
+    //next_state is the sum of this state + 1 unless it is reset manually or by reaching 59 which makes cmp_reset true, resetting all dffs to 0
+    wire [5:0] next_state;
+    assign next_state = (en & cmp_reset) ? 6'b000000 : sum;
 
 
-    //Store data
+    //Store data - rst is asynchronous
     dff cnt0(
         .clk(clk),
         .rst(rst),
-        .D(next_count[0]),
+        .D(next_state[0]),
         .Q(state[0])
     );
 
     dff cnt1(
         .clk(clk),
         .rst(rst),
-        .D(next_count[1]),
+        .D(next_state[1]),
         .Q(state[1])
     );
 
     dff cnt2(
         .clk(clk),
         .rst(rst),
-        .D(next_count[2]),
+        .D(next_state[2]),
         .Q(state[2])
     );
 
     dff cnt3(
         .clk(clk),
         .rst(rst),
-        .D(next_count[3]),
+        .D(next_state[3]),
         .Q(state[3])
     );
 
     dff cnt4(
         .clk(clk),
         .rst(rst),
-        .D(next_count[4]),
+        .D(next_state[4]),
         .Q(state[4])
     );
 
     dff cnt5(
         .clk(clk),
         .rst(rst),
-        .D(next_count[5]),
+        .D(next_state[5]),
         .Q(state[5])
     );
     
