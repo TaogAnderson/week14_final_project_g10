@@ -17,23 +17,15 @@ module stopwatch(
     full_adder fa4(.A(state[4]), .B(1'b0), .Cin(c3),   .Y(sum[4]), .Cout(c4));
     full_adder fa5(.A(state[5]), .B(1'b0), .Cin(c4),   .Y(sum[5]), .Cout());
 
-    //cmp_reset = 1 when state == 59 (binary 111011) so that it will reset to 6'b0 when reaching 59
+    //cmp_reset = 1 when state == 59 (binary 111011) so that it will reset from 6'b111011 to 6'b000000 when reaching 59
     wire cmp_reset;
 
     assign cmp_reset = state[0] & state[1] & ~state[2] & state[3] & state[4] & state[5];
 
-    //Next state is the sum of this state + 1 unless it is reset manually or by reaching 59 which makes cmp_reset true, resetting all dffs
-    wire either_reset;
-    
-    assign either_reset = cmp_reset | rst;
-
+    //Next state is the sum of this state + 1 unless it is reset manually or by reaching 59 which makes cmp_reset true, resetting all dffs to 6'b0
     wire [5:0] next_count;
-    assign next_count[0] = sum[0];
-    assign next_count[1] = sum[1];
-    assign next_count[2] = sum[2];
-    assign next_count[3] = sum[3];
-    assign next_count[4] = sum[4];
-    assign next_count[5] = sum[5];
+    
+    assign next_count = (en & cmp_reset) ? 6'b000000 : sum;
 
 
     //Store data
