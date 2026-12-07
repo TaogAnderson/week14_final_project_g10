@@ -68,5 +68,4 @@ module stopwatch(
         .D(next_state[5]),
         .Q(state[5])
     );
-    
 endmodule
