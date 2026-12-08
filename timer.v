@@ -25,7 +25,7 @@ module timer(
 
     //Mux to pass the holder values which are state - 1 from holder if the state has yet to reach 0, or it's current state of 0 if it has
     wire [5:0] next_state;
-    wire next_state = (reached_zero) ? state : holder;
+    assign next_state = (reached_zero) ? state : holder;
 
     //Nested mux to decide whether to pass the load value, the next count value, or the current count value (which may be 0) depending on en and load's current state
     wire [5:0] D; //final wire to be passed into Dffs
