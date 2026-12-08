@@ -21,7 +21,7 @@ module stopwatch(
     wire cmp_reset;
     assign cmp_reset = state[0] & state[1] & ~state[2] & state[3] & state[4] & state[5];
 
-    //next_state is the sum of this state + 1 unless it reaches 59 which makes cmp_reset true, which makes the conditional statement true, making next_state 0 and resetting Dffs
+    //next_state is the sum of the adders +1 or +0 unless it reaches 59 which makes cmp_reset true, making next_state 0
     wire [5:0] next_state;
     assign next_state = (en & cmp_reset) ? 6'b000000 : sum;
 
